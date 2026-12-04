@@ -42,5 +42,5 @@ def test_httpx2_marker(pytester: "Pytester") -> None:
             assert response.status_code == 200
         """)
     pytester.makeini(PYTESTER_CONFIG)
-    result = pytester.runpytest()
+    result = pytester.runpytest("--strict-markers")
     result.assert_outcomes(passed=1)
